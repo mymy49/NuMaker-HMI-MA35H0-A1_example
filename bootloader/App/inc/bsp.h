@@ -10,6 +10,9 @@
 
 #include <stdint.h>
 #include <dev/led.h>
+#include <util/Fifo.h>
+
+extern Fifo msg;
 
 void initializeBoard(void);
 

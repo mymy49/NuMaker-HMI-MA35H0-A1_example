@@ -71,7 +71,8 @@
 #define PWM2_ENABLE			false
 #define PWM3_ENABLE			false
 
-#define	QSPI0_ENABLE		false
+#define	QSPI0_ENABLE		true
+#define	QSPI1_ENABLE		false
 
 // SPI 활성화
 #define SPI0_ENABLE			false
@@ -83,7 +84,7 @@
 #define TIMER3_ENABLE		false
 
 // UART 활성화
-#define UART0_ENABLE		false
+#define UART0_ENABLE		true
 #define UART1_ENABLE		false
 #define UART2_ENABLE		false
 

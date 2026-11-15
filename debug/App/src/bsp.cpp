@@ -18,9 +18,13 @@ void initializeSystem()
 {
     __disable_irq();
 
-    CLK->SYSCLK1 |= CLK_SYSCLK1_GPGCKEN_Msk;
+    CLK->SYSCLK1 |= CLK_SYSCLK1_GPGCKEN_Msk | CLK_SYSCLK1_GPNCKEN_Msk;
     SYS->GPG_MFPH = (SYS->GPG_MFPH & ~0xFFFFF000UL) | 0x33333000UL;
-    
+
+    // PN6 (Red LED) Output 설정 및 점등 (Active Low)
+    PN->MODE = (PN->MODE & ~(0x3UL << 12)) | (0x1UL << 12);
+    PN->DOUT &= ~(1UL << 6);
+
 	while (1)
     {
         __NOP();
