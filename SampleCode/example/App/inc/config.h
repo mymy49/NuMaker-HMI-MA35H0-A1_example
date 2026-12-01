@@ -5,91 +5,93 @@
  * See the file "LICENSE" in the main directory of this archive for more details.
  */
 
-// Nuvoton M251 시리즈에서 유효한 설정이 담긴 참고용 파일입니다.
-// 해당 파일을 사용자 프로젝트의 include 경로(app/inc)에 복사하고 config.h로 변경해서 사용하는 것을 추천합니다.
+/**
+ * @file config.h
+ * @brief yss OS compile-time configuration header for the NuMaker-HMI-MA35H0-A1 LED-blink sample application.
+ */
 
 #ifndef YSS_CONFIG__H_
 #define YSS_CONFIG__H_
 
-// ####################### 외부 크리스탈 클럭 주파수 설정 #######################
-// 아래 HXT_CLOCK_FREQ가 정의 되어 있으면 HSE 클럭을 소스로 PLL 설정이 이뤄집니다.
-// 정의되어 있지 않으면 HSI 클럭을 소스로 PLL 설정이 이뤄집니다.
-// 크리스탈은 반드시 4 MHz의 배수로 사용해야 합니다.
+// ####################### External Crystal Clock Frequency #######################
+// If HXT_CLOCK_FREQ is defined, PLL setup uses the external crystal (HSE/HXT) as source.
+// Otherwise, PLL setup uses the internal oscillator (HSI/HIRC) as source.
+// The crystal frequency must be a multiple of 4 MHz.
 //#define HXT_CLOCK_FREQ 24000000
 
-// ####################### 스케줄러 설정 #######################
-// runtime 함수를 지원할 TIMER 장치 설정 (RUNTIME_TIMER0, 1, 2, 3)
+// ####################### Scheduler Configuration #######################
+/// Hardware timer assigned to the yss OS runtime clock (`RUNTIME_TIMER0`..`3`).
 #define YSS_RUNTIME_TIMER	RUNTIME_TIMER0
 
+/// Hardware timer assigned to the yss OS delay subsystem.
 #define YSS_DELAY_TIMER		RUNTIME_TIMER1
 
-// 쓰레드당 할당 받는 Systick Clock의 수
+/// Number of SysTick clock cycles allotted per thread time slice.
 #define THREAD_GIVEN_CLOCK	1000000
 
-// 최대 등록 가능한 쓰레드의 수
+/// Maximum number of concurrent threads supported by the scheduler.
 #define MAX_THREAD			16
 
-// 쓰레드의 스택을 0xAA 패턴으로 채우기 (true, false)
+/// Fill newly allocated thread stacks with the 0xAA watermark pattern (`true` / `false`).
 #define FILL_THREAD_STACK	false
 
-// ####################### GUI 설정 #######################
-// GUI library Enable (true, false)
+// ####################### GUI Configuration #######################
+/// Enable or disable the built-in yss OS GUI library (`true` / `false`).
 #define USE_GUI				false
 
-// ####################### KEY 설정 #######################
-// 최대 KEY 생성 가능 갯수 설정 (0 ~ ), 0일 경우 기능 꺼짐
+// ####################### KEY Configuration #######################
+/// Maximum number of software key instances (0 disables key handling).
 #define NUM_OF_YSS_KEY		0
 
-// ###################### 주변 장치 활성화 ######################
-// 활성화 시킬 장치에 대해 false -> true로 변경하여 활성화 합니다.
-//
-// 주의 
+// ###################### Peripheral Activation ######################
+// Change `false` to `true` to instantiate and enable the corresponding peripheral driver.
 
-// BPWM 활성화
-#define BPWM0_ENABLE		false
-#define BPWM1_ENABLE		false
+// BPWM activation
+#define BPWM0_ENABLE		false   ///< Enable BPWM0 peripheral instance.
+#define BPWM1_ENABLE		false   ///< Enable BPWM1 peripheral instance.
 
-// CRC 활성화
-#define CRC_ENABLE			true
+// CRC activation
+#define CRC_ENABLE			true    ///< Enable CRC peripheral instance.
 
-// EADC 활성화
-#define EADC_ENABLE			false
+// EADC activation
+#define EADC_ENABLE			false   ///< Enable EADC peripheral instance.
 
-// EMAC 활성화
-#define EMAC0_ENABLE		true
+// EMAC activation
+#define EMAC0_ENABLE		true    ///< Enable EMAC0 peripheral instance.
 
-// I2C 활성화
-#define I2C0_ENABLE			false
-#define I2C1_ENABLE			false
+// I2C activation
+#define I2C0_ENABLE			false   ///< Enable I2C0 peripheral instance.
+#define I2C1_ENABLE			false   ///< Enable I2C1 peripheral instance.
 
-// I2S 활성화
-#define I2S0_ENABLE			false
+// I2S activation
+#define I2S0_ENABLE			false   ///< Enable I2S0 peripheral instance.
 
-// PWM 활성화
-#define PWM0_ENABLE			false
-#define PWM1_ENABLE			false
-#define PWM2_ENABLE			false
-#define PWM3_ENABLE			false
+// PWM activation
+#define PWM0_ENABLE			false   ///< Enable PWM0 peripheral instance.
+#define PWM1_ENABLE			false   ///< Enable PWM1 peripheral instance.
+#define PWM2_ENABLE			false   ///< Enable PWM2 peripheral instance.
+#define PWM3_ENABLE			false   ///< Enable PWM3 peripheral instance.
 
-#define	QSPI0_ENABLE		false
+// QSPI activation
+#define	QSPI0_ENABLE		false   ///< Enable QSPI0 peripheral instance.
 
-// SPI 활성화
-#define SPI0_ENABLE			false
+// SPI activation
+#define SPI0_ENABLE			false   ///< Enable SPI0 peripheral instance.
 
-// TIMER 활성화
-#define TIMER0_ENABLE		false
-#define TIMER1_ENABLE		false
-#define TIMER2_ENABLE		false
-#define TIMER3_ENABLE		false
+// TIMER activation
+#define TIMER0_ENABLE		false   ///< Enable TIMER0 peripheral instance.
+#define TIMER1_ENABLE		false   ///< Enable TIMER1 peripheral instance.
+#define TIMER2_ENABLE		false   ///< Enable TIMER2 peripheral instance.
+#define TIMER3_ENABLE		false   ///< Enable TIMER3 peripheral instance.
 
-// UART 활성화
-#define UART0_ENABLE		false
-#define UART1_ENABLE		false
-#define UART2_ENABLE		false
+// UART activation
+#define UART0_ENABLE		false   ///< Enable UART0 peripheral instance.
+#define UART1_ENABLE		false   ///< Enable UART1 peripheral instance.
+#define UART2_ENABLE		false   ///< Enable UART2 peripheral instance.
 
-// USCI 활성화
-#define USPI0_ENABLE		false
-#define UUART0_ENABLE		false
+// USCI activation
+#define USPI0_ENABLE		false   ///< Enable USCI SPI0 peripheral instance.
+#define UUART0_ENABLE		false   ///< Enable USCI UART0 peripheral instance.
 
 #endif
 
